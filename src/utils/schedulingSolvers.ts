@@ -293,12 +293,75 @@ function canPlaceBlock(
       const teacher = getTeacherByName(teachers, teacherName) as any;
       if (teacher) {
         if (schedule[`blocked_teacher_${teacher.id}_${slot.day}_${hour}`]) return false;
-        if ((unwantedTeacherDays[teacher.id] || []).includes(slot.day)) return false;
+        //if ((unwantedTeacherDays[teacher.id] || []).includes(slot.day)) return false;
       }
       if (isTeacherBusy(teacherName, slot.day, hour, classId, schedule, teachers, classrooms)) return false;
     }
   }
   return true;
+}
+function diagnoseBlockPlacement(
+  block: BlockToPlace,
+  schedule: Record<string, any>,
+  teachers: Teacher[],
+  classrooms: Classroom[],
+  unwantedTeacherDays: Record<string, string[]>
+): string {
+  const reasons: Record<string, number> = {};
+
+  const addReason = (reason: string) => {
+    reasons[reason] = (reasons[reason] || 0) + 1;
+  };
+
+  for (const day of DAYS) {
+    for (let hour = 1; hour <= 8 - block.duration + 1; hour++) {
+      if (hour + block.duration - 1 > 8) {
+        addReason("Ders günü sonuna sığmıyor");
+        continue;
+      }
+
+      if (getDailyCourseHours(block.classId, block.course, day, schedule) + block.duration > getMaxDailyCourseHours(block.course)) {
+        addReason("Aynı gün ders saati sınırı aşılıyor");
+        continue;
+      }
+
+      for (let offset = 0; offset < block.duration; offset++) {
+        const h = hour + offset;
+
+        if (schedule[`blocked_class_${block.classId}_${day}_${h}`]) {
+          addReason("Sınıf bu saatte kapalı");
+          continue;
+        }
+
+        const classItems = asArray(schedule[`class_${block.classId}_${day}_${h}`]);
+        if (classItems.some((existing) => groupOverlaps(block.course, existing))) {
+          addReason("Sınıfta aynı saate çakışan ders/grup var");
+          continue;
+        }
+
+        for (const teacherName of getTeacherNames(block.course)) {
+          const teacher = getTeacherByName(teachers, teacherName) as any;
+
+          if (teacher && schedule[`blocked_teacher_${teacher.id}_${day}_${h}`]) {
+            addReason("Öğretmen bu saatte kapalı");
+            continue;
+          }
+
+          if (isTeacherBusy(teacherName, day, h, block.classId, schedule, teachers, classrooms)) {
+            addReason("Öğretmen başka sınıfta derste");
+            continue;
+          }
+        }
+      }
+    }
+  }
+
+  const sorted = Object.entries(reasons)
+    .sort((a, b) => b[1] - a[1])
+    .map(([reason, count]) => `${reason}: ${count}`)
+    .join(", ");
+
+  return sorted || "Belirgin sebep bulunamadı";
 }
 
 function writeAssignment(
@@ -498,9 +561,9 @@ async function robustBeamSearch(
   options?: { timeLimitMs?: number; restarts?: number; beamWidth?: number }
 ) {
   const started = Date.now();
-  const timeLimitMs = options?.timeLimitMs ?? (blocks.length > 120 ? 25000 : 15000);
-  const restarts = options?.restarts ?? (blocks.length > 120 ? 8 : 18);
-  const beamWidth = options?.beamWidth ?? (blocks.length > 120 ? 8 : 16);
+  const timeLimitMs = options?.timeLimitMs ?? (blocks.length > 120 ? 90000 : 60000);
+  const restarts = options?.restarts ?? (blocks.length > 120 ? 30 : 40);
+  const beamWidth = options?.beamWidth ?? (blocks.length > 120 ? 24 : 32);
 
   let bestSchedule = clone(baseSchedule);
   let bestPlaced = 0;
