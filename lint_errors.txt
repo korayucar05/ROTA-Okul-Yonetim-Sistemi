@@ -1,0 +1,82 @@
+
+> react-example@0.0.0 lint
+> tsc --noEmit
+
+src/components/CourseModule.tsx(2312,6): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2402,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2403,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2405,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2407,14): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(2409,14): error TS17008: JSX element 'form' has no corresponding closing tag.
+src/components/CourseModule.tsx(2414,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2490,18): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2514,18): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2536,18): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2662,16): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(2682,15): error TS17002: Expected corresponding JSX closing tag for 'div'.
+src/components/CourseModule.tsx(2684,9): error TS1005: ')' expected.
+src/components/CourseModule.tsx(2689,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2690,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2692,14): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2694,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2711,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2723,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2734,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2746,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2817,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2818,14): error TS17008: JSX element 'h4' has no corresponding closing tag.
+src/components/CourseModule.tsx(2819,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(2843,15): error TS17002: Expected corresponding JSX closing tag for 'div'.
+src/components/CourseModule.tsx(2996,14): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3000,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3051,16): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3053,11): error TS1005: ')' expected.
+src/components/CourseModule.tsx(3055,15): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3058,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3059,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3060,14): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3061,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3097,8): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3127,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3135,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3136,14): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3150,14): error TS17008: JSX element 'form' has no corresponding closing tag.
+src/components/CourseModule.tsx(3167,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3178,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3190,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3200,18): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3247,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3366,15): error TS17002: Expected corresponding JSX closing tag for 'div'.
+src/components/CourseModule.tsx(3369,8): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3373,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3382,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3383,14): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3398,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3400,14): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3402,14): error TS17008: JSX element 'form' has no corresponding closing tag.
+src/components/CourseModule.tsx(3406,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3421,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3422,18): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3436,18): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3480,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3500,16): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3548,15): error TS17002: Expected corresponding JSX closing tag for 'div'.
+src/components/CourseModule.tsx(3551,8): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3601,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3602,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3603,14): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3654,16): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3784,9): error TS1005: ')' expected.
+src/components/CourseModule.tsx(3785,8): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3788,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3789,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3790,14): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3917,8): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(3920,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(3921,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(4147,8): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(4150,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(4151,12): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/components/CourseModule.tsx(4250,8): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(4263,1): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/CourseModule.tsx(4264,1): error TS1005: '</' expected.

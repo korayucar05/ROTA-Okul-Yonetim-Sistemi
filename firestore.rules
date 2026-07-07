@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // For now, since no authentication is implemented, we allow public read/write to specific collections.
+    // WARNING: These rules are intentionally permissive for the current unauthenticated state.
+    // They must be restricted once Firebase Authentication is integrated.
+    match /classrooms/{classroomId} {
+      allow read, write: if true;
+    }
+    
+    match /teachers/{teacherId} {
+      allow read, write: if true;
+    }
+    
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+    
+    match /courses/{courseId} {
+      allow read, write: if true;
+    }
+    
+    match /customCreatedCourses/{courseId} {
+      allow read, write: if true;
+    }
+
+    match /kelebekSettings/{settingId} {
+      allow read, write: if true;
+    }
+  }
+}

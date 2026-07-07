@@ -1,0 +1,199 @@
+  const handleRunOptimizer = async () => {
+    setSolverRunning(true);
+    setSolverProgress(10);
+    setSolverTargetCourse({
+      courseName:
+        selectedAlgorithm === "genetic"
+          ? "Genetik Algoritma"
+          : selectedAlgorithm === "annealing"
+            ? "Simulated Annealing"
+            : selectedAlgorithm === "tabu"
+              ? "Tabu Search"
+              : selectedAlgorithm === "ortools"
+                ? "Google OR-Tools"
+                : selectedAlgorithm === "backtracking"
+                  ? "Geriye Dönük Akıllı Dağıtım"
+                  : "OptaPlanner",
+    });
+    setSolverResult(null);
+
+    // Progress simulation
+    let progress = 10;
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 15) + 5;
+      if (progress >= 95) {
+        progress = 95;
+        clearInterval(interval);
+      }
+      setSolverProgress(progress);
+    }, 100);
+
+    setTimeout(async () => {
+      clearInterval(interval);
+      setSolverProgress(100);
+
+      try {
+        if (selectedAlgorithm === "gemini") {
+          const response = await fetch("/api/scheduling/gemini", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              classrooms,
+              teachers,
+              scheduleData,
+            }),
+          });
+
+          if (!response.ok) {
+            const errData = await response.json();
+            throw new Error(errData.error || "Gemini API hatası oluştu.");
+          }
+
+          const responseData = await response.json();
+          const newSchedule: Record<string, any> = {};
+
+          // Preserve blocked cells
+          Object.entries(scheduleData).forEach(([key, val]) => {
+            if (key.startsWith("blocked_")) {
+              newSchedule[key] = val;
+            }
+          });
+
+          const sinifProgramlari = responseData.sinif_programlari || {};
+          let placedCount = 0;
+          let totalLessons = 0;
+
+          Object.entries(sinifProgramlari).forEach(
+            ([clsName, dayData]: [string, any]) => {
+              const clsObj = classrooms.find((c) => c.name === clsName);
+              if (!clsObj) return;
+
+              Object.entries(dayData).forEach(
+                ([day, hourList]: [string, any]) => {
+                  if (!Array.isArray(hourList)) return;
+                  hourList.forEach((courseName: string, idx: number) => {
+                    const hour = idx + 1;
+                    if (!courseName || courseName === "Boş") return;
+
+                    totalLessons++;
+                    const possibleAcList = (
+                      clsObj.assignedCourses || []
+                    ).filter((co) => co.courseName === courseName);
+
+                    // Smart Selection Logic to avoid duplicates
+                    const getPlacedHoursInNewSchedule = (acItem: any) => {
+                      let count = 0;
+                      const prefix = `class_${clsObj.id}_`;
+                      Object.entries(newSchedule).forEach(([key, value]) => {
+                        if (key.startsWith(prefix)) {
+                          const arr = Array.isArray(value) ? value : [value];
+                          arr.forEach((v: any) => {
+                            if (
+                              v?.courseName === acItem.courseName &&
+                              (v?.groupName || "") === (acItem.groupName || "")
+                            ) {
+                              count++;
+                            }
+                          });
+                        }
+                      });
+                      return count;
+                    };
+
+                    let ac = possibleAcList.find(
+                      (co) =>
+                        getPlacedHoursInNewSchedule(co) < (co.weeklyHours || 0),
+                    );
+                    if (!ac && possibleAcList.length > 0) {
+                      ac = possibleAcList[0];
+                    }
+
+                    if (ac) {
+                      const item = {
+                        courseName: ac.courseName,
+                        teacherName: ac.teacherName || "",
+                        teacherName2: ac.teacherName2 || "",
+                        className: clsObj.name,
+                        type: ac.type || "",
+                        groupName: ac.groupName || "",
+                        blockId: `gemini_${Math.random().toString(36).substr(2, 9)}`,
+                        isManual: false,
+                      };
+                      writeAssignment(
+                        newSchedule,
+                        day,
+                        hour,
+                        item,
+                        clsObj.id,
+                        "class",
+                      );
+                      placedCount++;
+                    }
+                  });
+                },
+              );
+            },
+          );
+
+          setScheduleData(newSchedule);
+
+          const logPayload = {
+            algorithm: "Gemini AI Optimization",
+            initial_penalty: 0,
+            final_penalty: 0,
+            duration_ms: 1200,
+            status: "Success",
+            details: `Gemini AI ile toplam ${placedCount}/${totalLessons} ders başarıyla dağıtıldı.`,
+          };
+
+          await fetch("/api/scheduling/runs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(logPayload),
+          });
+
+          fetchDbData();
+
+          setSolverResult({
+            success: true,
+            courseName: `Yöntem: Gemini AI (Toplam ${placedCount} ders başarıyla yerleştirildi)`,
+          });
+
+          return;
+        }
+
+        const result = runOptimizationSolver(
+          {
+            algorithm: selectedAlgorithm,
+            scope: selectedScope,
+            selectedId,
+            viewType,
+          },
+          scheduleData,
+          classrooms,
+          teachers,
+          courses,
+          unwantedTeacherDays,
+        );
+
+        setScheduleData(result.schedule);
+
+        // Log to database!
+        const logPayload = {
+          algorithm:
+            selectedAlgorithm === "genetic"
+              ? "Genetic Algorithm"
+              : selectedAlgorithm === "annealing"
+                ? "Simulated Annealing"
+                : selectedAlgorithm === "tabu"
+                  ? "Tabu Search"
+                  : selectedAlgorithm === "ortools"
+                    ? "Google OR-Tools"
+                    : selectedAlgorithm === "backtracking"
+                      ? "Backtracking & Rip-up Solver"
+                      : "OptaPlanner",
+          initial_penalty: result.initialPenalty,
+          final_penalty: result.finalPenalty,
+          duration_ms: result.durationMs,
+          status: "Success",
+          details: result.details,

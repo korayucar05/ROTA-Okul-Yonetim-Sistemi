@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&family=VT323&family=Oxanium:wght@700;800;900&family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-orbitron: "Orbitron", "JetBrains Mono", monospace;
+  --font-share: "Share Tech Mono", monospace;
+  --font-vt323: "VT323", monospace;
+  --font-oxanium: "Oxanium", "Orbitron", sans-serif;
+}
+
+@layer utilities {
+  .bg-theme-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30c0-8.284 6.716-15 15-15s15 6.716 15 15c0 8.284-6.716 15-15 15s-15-6.716-15-15zm0 0c0-8.284-6.716-15-15-15S0 21.716 0 30c0 8.284 6.716 15 15 15s15-6.716 15-15zm0 0c-8.284 0-15-6.716-15-15s6.716-15 15-15 15 6.716 15 15-6.716 15-15 15zm0 0c8.284 0 15 6.716 15 15s-6.716 15-15 15-15-6.716-15-15 6.716-15 15-15z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .bg-theme-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% -20%, rgba(255,255,255,0.06) 0%, transparent 60%);
+  }
+  
+  .water-ripple-hover {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .water-ripple-hover::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    padding-top: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+  }
+  
+  .water-ripple-hover:active::after {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+    transition: 0s;
+  }
+  
+  .water-ripple-hover:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@media print {
+  body, html {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: white !important;
+    color: black !important;
+  }
+  
+  .break-inside-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  
+  .break-after-page {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 10mm 10mm 10mm 10mm;
+  }
+}

@@ -1,0 +1,67 @@
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label className="text-xs font-bold text-slate-600">Atanacak Şubeler</label>
+                <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100 flex flex-wrap items-center gap-3">
+                  {(() => {
+                    const levelClasses = [...classrooms]
+                      .filter(c => c.level === editingCustomCourse.gradeLevel)
+                      .sort((a, b) => a.name.localeCompare(b.name, "tr"));
+                    if (levelClasses.length === 0) {
+                      return (
+                        <p className="text-xs text-slate-500 font-semibold py-1">
+                          Bu sınıf seviyesinde henüz şube bulunmuyor.
+                        </p>
+                      );
+                    }
+                    return (
+                      <>
+                        {levelClasses.map(cls => {
+                          const isChecked = editingCustomCourse.selectedClassrooms.includes(cls.id);
+                          return (
+                            <label
+                              key={cls.id}
+                              className={`flex items-center gap-2 px-3 py-1.5 border rounded-xl cursor-pointer text-xs font-bold transition-all ${
+                                isChecked
+                                  ? "bg-indigo-50 border-indigo-300 text-indigo-700 shadow-sm"
+                                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={(e) => {
+                                  let newSelected = [...editingCustomCourse.selectedClassrooms];
+                                  if (e.target.checked) {
+                                    newSelected.push(cls.id);
+                                  } else {
+                                    newSelected = newSelected.filter(id => id !== cls.id);
+                                  }
+                                  setEditingCustomCourse({ ...editingCustomCourse, selectedClassrooms: newSelected });
+                                }}
+                                className="rounded text-indigo-600 focus:ring-indigo-500/20 w-3.5 h-3.5"
+                              />
+                              <span>{cls.name}</span>
+                            </label>
+                          );
+                        })}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const allLevelClassIds = levelClasses.map(c => c.id);
+                            if (editingCustomCourse.selectedClassrooms.length === allLevelClassIds.length) {
+                              setEditingCustomCourse({ ...editingCustomCourse, selectedClassrooms: [] });
+                            } else {
+                              setEditingCustomCourse({ ...editingCustomCourse, selectedClassrooms: allLevelClassIds });
+                            }
+                          }}
+                          className="text-[10px] text-indigo-600 font-bold hover:underline px-2"
+                        >
+                          {editingCustomCourse.selectedClassrooms.length === levelClasses.length ? "Seçimleri Kaldır" : "Tüm Şubeleri Seç"}
+                        </button>
+                      </>
+                    );
+                  })()}
+                </div>
+              </div>

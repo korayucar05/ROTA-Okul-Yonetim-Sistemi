@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "version": "2",
+    "collections": {
+      "users": {
+        "access": "user_owned"
+      },
+      "classrooms": {
+        "access": "public"
+      },
+      "teachers": {
+        "access": "public"
+      },
+      "students": {
+        "access": "public"
+      },
+      "courses": {
+        "access": "public"
+      },
+      "customCreatedCourses": {
+        "access": "public"
+      },
+      "kelebekSettings": {
+        "access": "public"
+      }
+    }
+  }
+}

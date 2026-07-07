@@ -1,0 +1,61 @@
+{
+  "scheduling_libraries": [
+    {
+      "id": 1,
+      "name": "Google OR-Tools",
+      "developer": "Google",
+      "description": "An open-source software suite for optimization, specialized in vehicle routing, flows, integer and linear programming, and constraint programming (CP-SAT solver).",
+      "penalty_rules": {
+        "gap_1h_penalty": 10,
+        "gap_2h_penalty": 20,
+        "unwanted_day_penalty": 50
+      },
+      "created_at": "2026-07-07T08:51:22.250Z"
+    },
+    {
+      "id": 2,
+      "name": "OptaPlanner / Timefold",
+      "developer": "Red Hat / Community",
+      "description": "A lightweight, embeddable planning engine that optimizes business resource planning use cases such as school timetabling, employee rostering, and vehicle routing.",
+      "penalty_rules": {
+        "gap_1h_penalty": 10,
+        "gap_2h_penalty": 20,
+        "unwanted_day_penalty": 50
+      },
+      "created_at": "2026-07-07T08:51:22.250Z"
+    }
+  ],
+  "scheduling_runs": [
+    {
+      "id": 1,
+      "algorithm": "Backtracking Solver",
+      "initial_penalty": 0,
+      "final_penalty": 0,
+      "duration_ms": 0,
+      "status": "Success",
+      "details": "Tüm dersler zaten yerleştirilmiş veya yerleştirilecek ders bulunamadı.",
+      "created_at": "2026-07-07T08:51:22.251Z"
+    },
+    {
+      "id": 2,
+      "algorithm": "Backtracking Solver",
+      "initial_penalty": 1120,
+      "final_penalty": 990,
+      "duration_ms": 28699,
+      "status": "Success",
+      "details": "Akıllı Backtracking motoru çalıştırıldı. MRV (en zor ders önce), LCV (en az zarar veren saat), dinamik ceza hesaplama, çoklu yeniden başlatma, beam search ve sınırlı repair/rip-up denendi. 22/22 blok yerleştirildi. Denenen aday durum: 8. Tüm bloklar yerleştirildi. Otomatik branş eşleştirme: 9 - A / Biyoloji → BANU AYGÜN; 9 - A / İngilizce → ALPER EMRE DEMİR; 9 - A / Seçmeli Almanca → AYŞEGÜL CEBECİ. Öğretmeni boş kalan dersler: 9 - A / Türk Dili ve Edebiyatı; 9 - A / Din Kültürü ve Ahlak Bilgisi; 9 - A / Tarih; 9 - A / Coğrafya; 9 - A / Matematik; 9 - A / Fizik; 9 - A / Kimya; 9 - A / Beden Eğitimi ve Spor; 9 - A / Sağlık Bilgisi ve Trafik Kültürü; 9 - A / Adabı Muaşeret; 9 - A / Görsel Sanatlar / Müzik; 9 - A / Kuran- Kerim / Peygamberimizin Hayatı; 9 - A / Rehberlik ve Yönlendirme; 9 - A / Sanat Eğitimi. ",
+      "created_at": "2026-07-07T10:07:13.278Z"
+    },
+    {
+      "id": 3,
+      "algorithm": "Backtracking Solver",
+      "initial_penalty": 940,
+      "final_penalty": 880,
+      "duration_ms": 25300,
+      "status": "Success",
+      "details": "Akıllı Backtracking motoru çalıştırıldı. MRV (en zor ders önce), LCV (en az zarar veren saat), dinamik ceza hesaplama, çoklu yeniden başlatma, beam search ve sınırlı repair/rip-up denendi. 20/22 blok yerleştirildi. Denenen aday durum: 36. 2 blok için uygun yer bulunamadı; öğretmen atamaları, pasif saatler ve haftalık saat tanımları kontrol edilmeli. Otomatik branş eşleştirme: 9 - A / Biyoloji → BANU AYGÜN; 9 - A / İngilizce → ALPER EMRE DEMİR; 9 - A / Seçmeli Almanca → AYŞEGÜL CEBECİ. Öğretmeni boş kalan dersler: 9 - A / Türk Dili ve Edebiyatı; 9 - A / Din Kültürü ve Ahlak Bilgisi; 9 - A / Tarih; 9 - A / Coğrafya; 9 - A / Matematik; 9 - A / Fizik; 9 - A / Kimya; 9 - A / Beden Eğitimi ve Spor; 9 - A / Sağlık Bilgisi ve Trafik Kültürü; 9 - A / Adabı Muaşeret; 9 - A / Görsel Sanatlar / Müzik; 9 - A / Kuran- Kerim / Peygamberimizin Hayatı; 9 - A / Rehberlik ve Yönlendirme; 9 - A / Sanat Eğitimi. ",
+      "created_at": "2026-07-07T10:08:27.654Z"
+    }
+  ],
+  "tts_links": []
+}
