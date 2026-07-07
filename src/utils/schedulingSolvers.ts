@@ -1,3 +1,4 @@
+// TEST GITHUB
 import { Classroom, Teacher, Course } from "../types";
 import { calculateSchedulePenalty } from "./penaltyCalculator";
 
