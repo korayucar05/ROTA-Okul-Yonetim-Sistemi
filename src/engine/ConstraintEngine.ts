@@ -53,3 +53,63 @@ export function summarizeConstraintReasons(reasons: ConstraintReason[]): string 
     .map(([message, count]) => `${message}: ${count}`)
     .join(", ");
 }
+
+export interface TeacherBusyCheckParams {
+  schedule: Record<string, any>;
+  teacherNames: string[];
+  classId: string;
+  day: string;
+  hour: number;
+}
+
+export function checkTeacherBusy(
+  params: TeacherBusyCheckParams
+): ConstraintResult {
+
+  const result = validResult();
+
+  const { schedule, teacherNames, classId, day, hour } = params;
+
+  for (const key of Object.keys(schedule)) {
+
+    if (!key.startsWith("class_")) continue;
+
+    const value = schedule[key];
+
+    const lessons = Array.isArray(value) ? value : [value];
+
+    for (const lesson of lessons) {
+
+      if (!lesson) continue;
+
+      if (lesson.classId === classId) continue;
+
+      const lessonTeachers = [
+        lesson.teacherName,
+        lesson.teacherName2,
+      ].filter(Boolean);
+
+      const conflict =
+        lessonTeachers.some(t => teacherNames.includes(t));
+
+      if (conflict) {
+
+        result.valid = false;
+
+        result.reasons.push({
+          code: "TEACHER_BUSY",
+          message:
+            `${lessonTeachers.join(", ")} öğretmeni ${day} ${hour}. saatte başka sınıfta.`,
+          day,
+          hour,
+        });
+
+      }
+
+    }
+
+  }
+
+  return result;
+
+}
