@@ -1,7 +1,6 @@
-// TEST GITHUB
 import { Classroom, Teacher, Course } from "../types";
 import { calculateSchedulePenalty } from "./penaltyCalculator";
-
+import { createDiagnostic, addReason, diagnosticSummary } from "./placementDiagnostics";
 export interface SolverConfig {
   algorithm: "genetic" | "annealing" | "tabu" | "ortools" | "optaplanner" | "backtracking" | "deep-csp";
   scope: "local" | "global";
@@ -363,6 +362,63 @@ function diagnoseBlockPlacement(
     .join(", ");
 
   return sorted || "Belirgin sebep bulunamadı";
+}
+
+function diagnoseBlockPlacement(
+  block: BlockToPlace,
+  schedule: Record<string, any>,
+  teachers: Teacher[],
+  classrooms: Classroom[],
+  unwantedTeacherDays: Record<string, string[]>
+): string {
+  const diag = createDiagnostic();
+
+  for (const day of DAYS) {
+    for (let hour = 1; hour <= 8 - block.duration + 1; hour++) {
+      const slot = { day, hour };
+
+      if (slot.hour + block.duration - 1 > 8) {
+        addReason(diag, "Ders günü sonuna sığmıyor");
+        continue;
+      }
+
+      if (getDailyCourseHours(block.classId, block.course, slot.day, schedule) + block.duration > getMaxDailyCourseHours(block.course)) {
+        addReason(diag, "Aynı gün ders saati sınırı aşılıyor");
+        continue;
+      }
+
+      for (let offset = 0; offset < block.duration; offset++) {
+        const h = slot.hour + offset;
+
+        if (schedule[`blocked_class_${block.classId}_${slot.day}_${h}`]) {
+          addReason(diag, "Sınıf bu saatte kapalı");
+          continue;
+        }
+
+        const classItems = asArray(schedule[`class_${block.classId}_${slot.day}_${h}`]);
+        if (classItems.some((existing) => groupOverlaps(block.course, existing))) {
+          addReason(diag, "Sınıfta aynı saate çakışan ders/grup var");
+          continue;
+        }
+
+        for (const teacherName of getTeacherNames(block.course)) {
+          const teacher = getTeacherByName(teachers, teacherName) as any;
+
+          if (teacher && schedule[`blocked_teacher_${teacher.id}_${slot.day}_${h}`]) {
+            addReason(diag, "Öğretmen bu saatte kapalı");
+            continue;
+          }
+
+          if (isTeacherBusy(teacherName, slot.day, h, block.classId, schedule, teachers, classrooms)) {
+            addReason(diag, "Öğretmen başka sınıfta derste");
+            continue;
+          }
+        }
+      }
+    }
+  }
+
+  return diagnosticSummary(diag) || "Belirgin sebep bulunamadı";
 }
 
 function writeAssignment(
